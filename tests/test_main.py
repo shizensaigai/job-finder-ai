@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 from app.main import app
-from app.schemas.vacancy import Vacancy
+
 
 client = TestClient(app)
 payload = {
@@ -17,4 +17,4 @@ def test_read_root():
 def test_vacancies_search():
     response = client.post("/vacancies/search", json=payload)
     assert response.status_code == 200
-    assert response.json() == {**payload, "area": None, "remote":None}
+    assert response.json() == {**payload, "area": None, "remote": None}
