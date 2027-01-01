@@ -15,6 +15,19 @@ payload_empty = {
     "salary": 100000
 }
 
+payload_whitespaces = {
+    "query": "    ",
+    "experience": 1,
+    "salary": 100000
+}
+
+payload_negative_salary = {
+    "query": "Python backend",
+    "experience": 1,
+    "salary": -1
+}
+
+
 
 
 def test_read_root():
@@ -27,6 +40,15 @@ def test_vacancies_search():
     assert response.status_code == 200
     assert response.json() == {**payload, "area": None, "remote": None}
 
-def test_vacancies_model():
-    response = client.post("/vacancies/search",json=payload_empty)
+def test_vacancies_search_empty_query():
+    response = client.post("/vacancies/search", json=payload_empty)
+    assert response.status_code == 422
+
+
+def test_vacancies_search_query_whitespaces():
+    response = client.post("/vacancies/search", json=payload_whitespaces)
+    assert response.status_code == 422
+
+def test_vacancies_search():
+    response = client.post("/vacancies/search", json=payload_negative_salary)
     assert response.status_code == 422
