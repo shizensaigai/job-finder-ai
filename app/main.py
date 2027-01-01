@@ -9,7 +9,4 @@ def read_root():
 
 @app.post("/vacancies/search", status_code=status.HTTP_200_OK)
 def post_vacancies(vacancy: Vacancy,) -> Vacancy:
-    if vacancy.query:
-        return vacancy.model_validate(Vacancy)
-    else:
-        raise HTTPException(status_code=422, detail="empty query")
+    return vacancy
