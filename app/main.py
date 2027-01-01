@@ -8,5 +8,5 @@ def read_root():
     return {"message": "Job Finder AI is running!"}
 
 @app.post("/vacancies/search", status_code=status.HTTP_200_OK)
-def post_vacancies(vacancy: Vacancy,) -> Vacancy:
+def post_vacancies(vacancy: Vacancy) -> Vacancy:
     return vacancy
