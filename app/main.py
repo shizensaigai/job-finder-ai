@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from app.schemas.vacancy import Vacancy
 from fastapi import status
 from app.services.vacancy_service import search_vacancies
-
+from app.services.hh_service import fetch_vacancies
 
 app = FastAPI()
 
@@ -13,3 +13,7 @@ def read_root():
 @app.post("/vacancies/search", status_code=status.HTTP_200_OK)
 def post_vacancies(vacancy: Vacancy):
     return search_vacancies(vacancy)
+
+@app.get("/vacancies/search")
+def get_vacancies(vacancy: Vacancy):
+    return fetch_vacancies(vacancy.query)
