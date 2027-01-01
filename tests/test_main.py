@@ -1,7 +1,6 @@
 from fastapi.testclient import TestClient
 from app.main import app
 
-
 client = TestClient(app)
 payload = {
     "query": "Python backend",
@@ -27,9 +26,6 @@ payload_negative_salary = {
     "salary": -1
 }
 
-
-
-
 def test_read_root():
     response = client.get("/")
     assert response.status_code == 200
@@ -44,11 +40,10 @@ def test_vacancies_search_empty_query():
     response = client.post("/vacancies/search", json=payload_empty)
     assert response.status_code == 422
 
-
 def test_vacancies_search_query_whitespaces():
     response = client.post("/vacancies/search", json=payload_whitespaces)
     assert response.status_code == 422
 
-def test_vacancies_search():
+def test_vacancies_search_negative_salary():
     response = client.post("/vacancies/search", json=payload_negative_salary)
     assert response.status_code == 422
