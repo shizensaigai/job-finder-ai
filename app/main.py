@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from app.schemas.vacancy import Vacancy
 from fastapi import status
+
 app = FastAPI()
 
 @app.get("/")
