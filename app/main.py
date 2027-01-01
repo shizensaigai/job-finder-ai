@@ -1,7 +1,7 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from app.schemas.vacancy import Vacancy
 from fastapi import status
-from app.services.search_service import search_vacancies
+from app.services.vacancy_service import search_vacancies
 
 
 app = FastAPI()
